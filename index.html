@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mochi Nihongo · Mini lessons</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #422d20;
+      background: #fffae9 radial-gradient(#f6e6bb 1px, transparent 1.5px) 0
+        0/22px 22px;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    section,
+    .line,
+    .tabs,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    .line {
+      justify-content: space-between;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #ecdcb9;
+      padding: 16px max(4%, (100% - 940px)/2);
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    em {
+      color: #bd6100;
+      font-style: normal;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      font-weight: 600;
+      color: inherit;
+      background: white;
+      padding: 10px 16px;
+      border: 1px solid #ecdfc1;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #cb8314;
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    button[aria-pressed="true"],
+    .gold {
+      background: #ffda60;
+      border-color: #efbf38;
+    }
+    main {
+      max-width: 880px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+    small {
+      font-size: 13px;
+      color: #865827;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: -1px;
+    }
+    article {
+      background: white;
+      border: 1px solid #f2dfaf;
+      padding: 25px;
+      border-radius: 28px;
+      box-shadow: 0 6px #f7e8c1;
+      margin: 18px 0;
+    }
+    section {
+      justify-content: center;
+    }
+    #card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff8dc;
+      padding: 24px;
+      margin: 16px 0;
+      border: 1px solid #f2dfa0;
+      min-height: 236px;
+      align-items: center;
+    }
+    b {
+      font-size: clamp(38px, 7vw, 70px);
+      display: block;
+    }
+    i {
+      font:
+        100px "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        sans-serif;
+    }
+    footer {
+      text-align: center;
+      margin: 22px 0;
+      color: #806345;
+      font-size: 14px;
+    }
+    .rating {
+      flex: 1;
+      min-width: 90px;
+    }
+    .rating:nth-child(1) {
+      background: #ffefeb;
+    }
+    .rating:nth-child(2) {
+      background: #fff3cb;
+    }
+    .rating:nth-child(3) {
+      background: #e5f7dc;
+    }
+    .rating:nth-child(4) {
+      background: #eaf1ff;
+    }
+    .row {
+      border-bottom: 1px solid #f4e8d0;
+      padding: 14px 0;
+    }
+    .row span {
+      flex: 1;
+    }
+    .row i {
+      font-size: 28px;
+    }
+    input {
+      width: 100%;
+      cursor: text;
+    }
+    .piece {
+      font-size: 24px;
+      background: #ffe8bc;
+    }
+    .p1 {
+      background: #dff4e9;
+    }
+    .p2 {
+      background: #eee6ff;
+    }
+    .p3 {
+      background: #ffe0df;
+    }
+    .tray {
+      min-height: 94px;
+      border: 2px dashed #ecc766;
+      margin: 20px 0;
+      border-radius: 16px;
+      padding: 10px;
+    }
+    #note {
+      min-height: 28px;
+      text-align: center;
+      color: #76501a;
+    }
+    h2 {
+      text-align: center;
+    }
+    #track {
+      height: 7px;
+      background: #fff1ce;
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    #track div {
+      background: #ffc72f;
+      height: 100%;
+    }
+    @media (max-width: 640px) {
+      header {
+        justify-content: center;
+      }
+      nav {
+        gap: 5px;
+      }
+      button,
+      select {
+        padding: 9px;
+        font-size: 14px;
+      }
+      main {
+        margin: 20px auto;
+        padding: 0 12px;
+      }
+      article {
+        padding: 15px;
+      }
+      i {
+        font-size: 70px;
+      }
+      #card {
+        padding: 10px;
+        min-height: 200px;
+      }
+      .rating {
+        min-width: 43%;
+      }
+      .row {
+        font-size: 13px;
+        gap: 6px;
+      }
+      .row button {
+        padding: 6px;
+      }
+      .piece {
+        font-size: 18px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <header>
+    <strong>🍡 Mochi <em>Nihongo</em></strong>
+    <nav></nav>
+  </header>
+  <main>
+    <div class="line">
+      <div>
+        <small>MINI LESSON &nbsp; / &nbsp; <span id="num"></span></small>
+        <h1></h1>
+      </div>
+      <select aria-label="Choose lesson">
+        <option>01 · Picnic</option>
+        <option>02 · Seaside</option>
+      </select>
+    </div>
+    <article></article>
+    <div id="note" role="status"></div>
+    <footer>Made by Punhakleap Oeun · Mochi Nihongo Showcase</footer>
+  </main>
+  <script>
+    const lessons = [
+      {
+        name: "A picnic in the park",
+        words: [
+          ["苺", "いちご", "strawberry", "🍓"],
+          ["公園", "こうえん", "park", "🌳"],
+          ["食べます", "たべます", "eat", "🍴"],
+          ["お茶", "おちゃ", "tea", "🍵"],
+        ],
+        parts: ["公園で", "苺", "を", "食べます"],
+        reading: "こうえんで いちごを たべます",
+        meaning: "I eat strawberries in the park.",
+        hint: "で marks where the action happens. を marks what you eat.",
+      },
+      {
+        name: "An evening by the sea",
+        words: [
+          ["月", "つき", "moon", "🌙"],
+          ["海", "うみ", "sea", "🌊"],
+          ["見ます", "みます", "look at", "👀"],
+          ["星", "ほし", "star", "⭐"],
+        ],
+        parts: ["海で", "月", "を", "見ます"],
+        reading: "うみで つきを みます",
+        meaning: "I look at the moon by the sea.",
+        hint: "Start with the place and で. Put を after the thing you look at.",
+      },
+    ];
+    const $ = (s) => document.querySelector(s),
+      box = $("article"),
+      modes = ["Flashcards", "Vocabulary", "Build it"];
+    let lesson = 0,
+      mode = 0,
+      pos = 0,
+      shown = false,
+      parts = [],
+      due = {},
+      stars = [],
+      saved = true;
+    try {
+      ({ due = {}, stars = [] } = JSON.parse(
+        localStorage.getItem("mochi-mini-1") || "{}",
+      ));
+    } catch {
+      saved = false;
+    }
+    function save() {
+      try {
+        localStorage.setItem("mochi-mini-1", JSON.stringify({ due, stars }));
+      } catch {
+        saved = false;
+      }
+    }
+    function note(s) {
+      $("#note").textContent =
+        s + (saved ? "" : " · Progress is temporary in this browser.");
+    }
+    function listen(text) {
+      if (!window.speechSynthesis)
+        return note("Speech is unavailable on this device.");
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP";
+      u.rate = 0.85;
+      u.onerror = (e) => {
+        if (!["canceled", "interrupted"].includes(e.error))
+          note("Install a Japanese system voice to hear playback.");
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+    function render() {
+      const L = lessons[lesson],
+        w = L.words;
+      $("nav").innerHTML = modes
+        .map(
+          (m, j) =>
+            '<button aria-pressed="' +
+            (j === mode) +
+            '" onclick="mode=' +
+            j +
+            ';parts=[];render()">' +
+            m +
+            "</button>",
+        )
+        .join("");
+      $("#num").textContent = "0" + (lesson + 1);
+      $("h1").textContent = L.name;
+      note("");
+      if (mode === 1) {
+        box.innerHTML =
+          '<input type="search" placeholder="Search Japanese or English" aria-label="Search words"><div id="rows"></div>';
+        const filter = () => {
+          $("#rows").innerHTML =
+            w
+              .filter((a) =>
+                a.join(" ").includes($("input").value.trim().toLowerCase()),
+              )
+              .map(
+                ([jp, k, en, pic]) =>
+                  `<div class="row"><i>${pic}</i><span lang="ja">${jp}<br>${k}</span><span>${en}</span><button onclick="listen('${k}')">Listen</button></div>`,
+              )
+              .join("") || "No matching words in this lesson.";
+        };
+        $("input").oninput = filter;
+        filter();
+        return;
+      }
+      if (mode === 2) {
+        const done = parts.length === 4;
+        box.innerHTML = `<h2>${L.meaning}</h2><section class="tray" lang="ja">${parts.map((j) => '<span class="piece p' + j + '">' + L.parts[j] + "</span>").join("") || "Tap the pieces in order"}</section><section>${[2, 3, 0, 1].map((j) => `<button lang="ja" class="piece p${j}" ${parts.includes(j) ? "disabled" : ""} onclick="place(${j})">${L.parts[j]}</button>`).join("")}</section><p>${L.hint}</p><div class="line"><button onclick="parts=[];render()">Restart</button><button class="gold" onclick="listen('${L.reading}')">Listen to sentence</button></div>`;
+        if (done) note("Correct! " + L.reading + "。");
+        return;
+      }
+      const ready = w
+        .map(([jp], j) => ((due[jp] || 0) <= Date.now() ? j : -1))
+        .filter((j) => j >= 0);
+      if (!ready.length) {
+        box.innerHTML =
+          '<h2>Set complete!</h2><section><button onclick="render()">Check for reviews</button></section>';
+        note(
+          "Next review in " +
+            Math.ceil(
+              (Math.min(...w.map((a) => due[a[0]])) - Date.now()) / 60000,
+            ) +
+            " min",
+        );
+        return;
+      }
+      if (!ready.includes(pos)) pos = ready[0];
+      const [jp, k, en, pic] = w[pos];
+      box.innerHTML = `<div class="line"><small>${ready.length} of 4 to study</small><div id="track"><div style="width:${(4 - ready.length) * 25}%"></div></div><button onclick="listen('${k}')">Listen</button><button aria-label="Star word" onclick="star()" aria-pressed="${stars.includes(jp)}">${stars.includes(jp) ? "★" : "☆"}</button></div>
+ <button id="card" onclick="shown=!shown;render()"><span><b lang="ja">${jp}</b>${k}<br><small>${shown ? en : "Tap to reveal"}</small></span><i>${pic}</i></button>
+ <section>${["Again", "Hard", "Good", "Easy"].map((r, j) => `<button class="rating" onclick="rate(${j})">${r}<br><small>${["1 min", "5 min", "1 day", "4 days"][j]}</small></button>`).join("")}</section>`;
+      note(
+        stars.length
+          ? "Starred · " + stars.join(" · ")
+          : "Recall the meaning, then check your answer.",
+      );
+    }
+    function star() {
+      const key = lessons[lesson].words[pos][0];
+      stars = stars.includes(key)
+        ? stars.filter((x) => x !== key)
+        : stars.concat(key);
+      save();
+      render();
+    }
+    function rate(j) {
+      if (!shown) {
+        shown = true;
+        render();
+        note("Check the answer, then choose your rating.");
+        return;
+      }
+      due[lessons[lesson].words[pos][0]] =
+        Date.now() + [1, 5, 1440, 5760][j] * 60000;
+      save();
+      shown = false;
+      render();
+    }
+    function place(j) {
+      if (j !== parts.length)
+        return note("Try another piece. " + lessons[lesson].hint);
+      parts.push(j);
+      render();
+    }
+    $("select").onchange = (e) => {
+      lesson = e.target.selectedIndex;
+      pos = 0;
+      shown = false;
+      parts = [];
+      render();
+    };
+    render();
+  </script>
+</html>

@@ -4,7 +4,9 @@
 
 **From a single word to a Japanese sentence, one card at a time.**
 
-[Try the demo](#try-the-demo) · [Mobile tour](#mobile-tour) · [How it works](#how-it-works) · [Credits](#credits)
+<a href="https://oeunpunhakleap.github.io/Mochi-Nihongo-Showcase/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Launch%20live%20demo-FFDA60?style=for-the-badge" alt="Launch live demo" height="40"></a>
+
+[Quick start](#try-the-demo) · [Mobile tour](#mobile-tour) · [How it works](#how-it-works) · [Credits](#credits)
 
 <img src="picnic.png" width="100%" alt="A revealed strawberry flashcard showing 苺, いちご and four review intervals">
 
@@ -14,10 +16,11 @@ I built Mochi Nihongo to practice the part of studying Japanese that I find easy
 
 ## Try the demo
 
-1. Open [index.html](./index.html) and click **Download raw file** in the top right.
-2. Open the downloaded file in a browser. The two mini lessons are built into the file.
-3. Start with **Picnic**. Say the word aloud, tap the card to reveal its meaning, then choose a rating.
-4. Switch to **Build it**. Tap the four pieces in order and listen to the sentence. Try **Seaside** for a second challenge.
+1. [Open the live demo](https://oeunpunhakleap.github.io/Mochi-Nihongo-Showcase/) in your browser. No download or sign-in needed.
+2. Start with **Picnic**. Say the word aloud, tap the card to reveal its meaning, then choose a rating.
+3. Switch to **Build it**. Tap the four pieces in order and listen to the sentence. Try **Seaside** for a second challenge.
+
+**Prefer an offline copy?** Open [index.html](./index.html), click **Download raw file**, then open the saved file in your browser. The live demo and the downloaded copy keep separate progress.
 
 > **Audio tip** · Listen uses your browser’s speech synthesis. Japanese voice availability and offline playback depend on your device. The reading exercises work without audio.
 
